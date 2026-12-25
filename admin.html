@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101D35">
+  <title>Astoria | Admin Control Centre</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+  <div id="login-screen" class="login-screen">
+    <div class="login-card">
+      <div class="star">✦</div>
+      <p class="eyebrow">ASTORIA AIRLINES</p>
+      <h1>Admin Control Centre</h1>
+      <p class="muted">Authorised personnel only.</p>
+
+      <form id="login-form">
+        <label>Email address</label>
+        <input id="email" type="email" required
+          placeholder="Admin email">
+
+        <label>Password</label>
+        <input id="password" type="password" required
+          placeholder="Password">
+
+        <button type="submit" class="primary">
+          Sign in securely
+        </button>
+      </form>
+
+      <p id="login-message" class="message"></p>
+      <a href="index.html" class="back-link">
+        Return to Astoria
+      </a>
+    </div>
+  </div>
+
+  <div id="dashboard" class="dashboard hidden">
+    <aside class="sidebar">
+      <div class="brand">
+        <span>✦</span>
+        <div>
+          <strong>ASTORIA</strong>
+          <small>ADMINISTRATION</small>
+        </div>
+      </div>
+
+      <nav>
+        <button class="nav-item active" data-section="overview">Overview</button>
+        <button class="nav-item" data-section="routes">Routes</button>
+        <button class="nav-item" data-section="aircraft">Fleet</button>
+        <button class="nav-item" data-section="flights">Flights</button>
+        <button class="nav-item" data-section="bookings">Bookings</button>
+        <button class="nav-item" data-section="news">News</button>
+        <button class="nav-item" data-section="offers">Offers</button>
+        <button class="nav-item" data-section="menus">Menus</button>
+      </nav>
+
+      <button id="logout-button" class="logout">
+        Sign out
+      </button>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">ASTORIA AIRLINES</p>
+          <h1 id="section-title">Overview</h1>
+        </div>
+        <div class="admin-label">
+          <span class="status-dot"></span>
+          Administrator
+        </div>
+      </header>
+
+      <div id="notice" class="notice hidden"></div>
+
+      <section id="overview-section" class="content-section">
+        <div class="welcome">
+          <p class="eyebrow">CONTROL CENTRE</p>
+          <h2>Welcome to Astoria.</h2>
+          <p>Manage your airline operations from one place.</p>
+        </div>
+
+        <div class="stats">
+          <article class="stat-card">
+            <span>Routes</span>
+            <strong id="route-count">—</strong>
+          </article>
+          <article class="stat-card">
+            <span>Aircraft</span>
+            <strong id="aircraft-count">—</strong>
+          </article>
+          <article class="stat-card">
+            <span>Flights</span>
+            <strong id="flight-count">—</strong>
+          </article>
+          <article class="stat-card">
+            <span>Bookings</span>
+            <strong id="booking-count">—</strong>
+          </article>
+        </div>
+
+        <div class="panel">
+          <h3>System status</h3>
+          <p id="connection-status">Checking database connection...</p>
+          <p id="admin-status">Checking administrator access...</p>
+        </div>
+      </section>
+
+      <section id="management-section" class="content-section hidden">
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2 id="management-title">Manage records</h2>
+              <p class="muted" id="management-description"></p>
+            </div>
+            <button id="refresh-button" class="secondary">
+              Refresh
+            </button>
+          </div>
+
+          <form id="record-form" class="record-form">
+            <div id="form-fields" class="form-grid"></div>
+            <button type="submit" class="primary">
+              Save record
+            </button>
+            <button type="button" id="cancel-edit" class="secondary hidden">
+              Cancel edit
+            </button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h3>Existing records</h3>
+          <div class="table-wrap">
+            <table>
+              <thead id="records-head"></thead>
+              <tbody id="records-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
