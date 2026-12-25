@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flights | Astoria Airlines</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="site-header"></header>
+<section class="page-hero">
+<div class="eyebrow">YOUR NEXT JOURNEY</div>
+<h1>Discover your flight.</h1>
+<p>Explore your next journey with Astoria Airlines.</p>
+</section>
+<section class="content-panel">
+<h2>Search flights</h2>
+<p>Enter your journey details to begin.</p>
+<form class="flight-form">
+<div class="booking-grid">
+<div class="field"><label>FROM</label><input name="origin" placeholder="Departure city" required></div>
+<div class="field"><label>TO</label><input name="destination" placeholder="Arrival city" required></div>
+<div class="field"><label>DEPARTURE DATE</label>
+<div class="date-wrap" data-date-picker>
+<button type="button" class="date-display">Choose a date</button>
+<input type="hidden" name="date">
+<div class="calendar"></div>
+</div></div>
+<div class="field"><label>TRAVEL CLASS</label>
+<select name="cabin"><option>Economy</option><option>Premium Economy</option><option>Business Class</option><option>Signature Class</option></select>
+</div>
+<button class="btn">SEARCH</button>
+</div>
+</form>
+<div id="search-result"></div>
+</section>
+<footer id="site-footer"></footer>
+<script src="script.js"></script>
+</body>
+</html>
